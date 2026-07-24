@@ -49,11 +49,14 @@ magneticElements.forEach((el) => {
 // Inventory Data and Detail Timelines
 const inventoryData = [
     {
-        id: 'ferrari-sf90',
+        id: 'ferrari',
         make: 'Ferrari',
-        model: 'SF90 Stradale',
-        price: '$650,000',
-        mileage: '5,000 mi',
+        models: [
+            { name: 'SF90 Stradale', price: '$650,000', mileage: '5,000 mi' },
+            { name: '296 GTB', price: '$425,000', mileage: '1,800 mi' },
+            { name: 'F8 Tributo', price: '$380,000', mileage: '3,400 mi' },
+            { name: 'Daytona SP3', price: '$2,250,000', mileage: '450 mi' }
+        ],
         videoSrc: 'ferrari.mp4',
         detailsTimeline: [
             {
@@ -80,11 +83,14 @@ const inventoryData = [
         ]
     },
     {
-        id: 'lambo-svj',
+        id: 'lambo',
         make: 'Lamborghini',
-        model: 'Aventador SVJ',
-        price: '$890,000',
-        mileage: '2,100 mi',
+        models: [
+            { name: 'Aventador SVJ', price: '$890,000', mileage: '2,100 mi' },
+            { name: 'Huracán STO', price: '$460,000', mileage: '1,500 mi' },
+            { name: 'Revuelto V12', price: '$680,000', mileage: '800 mi' },
+            { name: 'Urus Performante', price: '$295,000', mileage: '4,200 mi' }
+        ],
         videoSrc: 'lambo.mp4',
         detailsTimeline: [
             {
@@ -111,11 +117,14 @@ const inventoryData = [
         ]
     },
     {
-        id: 'porsche-gt3',
+        id: 'porsche',
         make: 'Porsche',
-        model: '911 GT3 RS',
-        price: '$320,000',
-        mileage: '1,200 mi',
+        models: [
+            { name: '911 GT3 RS', price: '$320,000', mileage: '1,200 mi' },
+            { name: '911 Turbo S', price: '$270,000', mileage: '2,800 mi' },
+            { name: 'GT2 RS', price: '$480,000', mileage: '950 mi' },
+            { name: 'Carrera GT', price: '$1,450,000', mileage: '3,100 mi' }
+        ],
         videoSrc: 'porsche.mp4',
         detailsTimeline: [
             {
@@ -186,16 +195,22 @@ let currentSiteData = [
                 <h2 class="mb-4 text-center">Featured <span class="accent">Inventory</span></h2>
                 <div class="grid-layout">
                     ${inventoryData.map(car => `
-                        <div class="inventory-card">
+                        <div class="inventory-card" data-car-id="${car.id}">
                             <div class="inventory-card-media">
                                 <video src="${car.videoSrc}" autoplay loop muted playsinline></video>
                                 <div class="inventory-card-title">
-                                    <h3>${car.make} <br><span>${car.model}</span></h3>
+                                    <h3>${car.make}</h3>
+                                    <div class="model-select-wrapper">
+                                        <select class="custom-model-select" data-car-id="${car.id}">
+                                            ${car.models.map((m, idx) => `<option value="${idx}">${m.name}</option>`).join('')}
+                                        </select>
+                                        <i class="fa-solid fa-chevron-down select-icon"></i>
+                                    </div>
                                 </div>
                             </div>
                             <div class="inventory-card-details">
-                                <p>${car.price} | ${car.mileage}</p>
-                                <button class="btn btn-primary btn-sm magnetic mt-2 inquire-btn w-100" data-car="${car.make} ${car.model}" style="pointer-events: auto;">Inquire Now &rarr;</button>
+                                <p class="card-price-text" id="price-text-${car.id}">${car.models[0].price} | ${car.models[0].mileage}</p>
+                                <button class="btn btn-primary btn-sm magnetic mt-2 inquire-btn w-100" id="inquire-btn-${car.id}" data-car="${car.make} ${car.models[0].name}" style="pointer-events: auto;">Inquire Now &rarr;</button>
                             </div>
                         </div>
                     `).join('')}
@@ -781,6 +796,32 @@ document.addEventListener('click', (e) => {
         openOrderModal(e.target.getAttribute('data-car'));
     } else if (e.target.closest('.modal-close') || e.target.classList.contains('modal-overlay')) {
         closeOrderModal();
+    }
+});
+
+// === Dynamic Model Selection & Price Animation Logic ===
+document.addEventListener('change', (e) => {
+    if (e.target.classList.contains('custom-model-select')) {
+        const carId = e.target.getAttribute('data-car-id');
+        const selectedIndex = parseInt(e.target.value, 10);
+        const car = inventoryData.find(c => c.id === carId);
+        if (!car || !car.models[selectedIndex]) return;
+
+        const selectedModel = car.models[selectedIndex];
+        const priceElem = document.getElementById(`price-text-${carId}`);
+        const btnElem = document.getElementById(`inquire-btn-${carId}`);
+
+        if (priceElem) {
+            priceElem.classList.add('price-updating');
+            setTimeout(() => {
+                priceElem.textContent = `${selectedModel.price} | ${selectedModel.mileage}`;
+                priceElem.classList.remove('price-updating');
+            }, 150);
+        }
+
+        if (btnElem) {
+            btnElem.setAttribute('data-car', `${car.make} ${selectedModel.name}`);
+        }
     }
 });
 
