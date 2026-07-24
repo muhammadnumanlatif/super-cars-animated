@@ -195,7 +195,7 @@ let currentSiteData = [
                             </div>
                             <div class="inventory-card-details">
                                 <p>${car.price} | ${car.mileage}</p>
-                                <button class="btn btn-primary btn-sm magnetic mt-2 view-details-btn w-100" data-car-id="${car.id}" style="pointer-events: auto;">View Details &rarr;</button>
+                                <button class="btn btn-primary btn-sm magnetic mt-2 inquire-btn w-100" data-car="${car.make} ${car.model}" style="pointer-events: auto;">Inquire Now &rarr;</button>
                             </div>
                         </div>
                     `).join('')}
