@@ -1,17 +1,20 @@
-/* Custom Properties & Reset */
+/* Custom Properties & Reset based on DESIGN.md (Ferrari Design System) */
 :root {
-    --bg-color: #000;
+    --bg-color: #181818; /* Near-black canvas floor */
+    --canvas-elevated: #303030;
     --text-primary: #ffffff;
-    --text-secondary: #cccccc;
-    --accent: #E50000;
-    --accent-hover: #ff1a1a;
-    --glass-bg: rgba(10, 10, 10, 0.4);
-    --glass-border: rgba(255, 255, 255, 0.1);
-    --font-primary: 'Inter', sans-serif;
+    --text-secondary: #969696;
+    --accent: #da291c; /* Rosso Corsa */
+    --accent-hover: #9d2211;
+    --accent-active: #b01e0a;
+    --hairline: #303030;
+    --glass-bg: rgba(48, 48, 48, 0.45);
+    --glass-border: #303030;
+    --font-primary: 'Inter', -apple-system, system-ui, sans-serif;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { font-family: var(--font-primary); background-color: var(--bg-color); color: var(--text-primary); }
-body { overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body { overflow-x: hidden; -webkit-font-smoothing: antialiased; background-color: var(--bg-color); }
 
 /* Scroll Video Styles */
 .scrolling-video video,
@@ -99,8 +102,8 @@ body { overflow-x: hidden; -webkit-font-smoothing: antialiased; }
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
     border: 1px solid var(--glass-border);
-    padding: 3rem;
-    border-radius: 12px;
+    padding: 2.5rem;
+    border-radius: 0px; /* Sharp 0px corners — luxury automotive precision per DESIGN.md */
     max-width: 600px;
 }
 
@@ -108,29 +111,39 @@ body { overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 .grid-layout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; width: 100%; }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; width: 100%; }
 
-/* Buttons, Typography, Forms from original */
-h1, h2, h3, h4 { text-transform: uppercase; margin-bottom: 1rem; }
-h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 700; line-height: 1.1; }
-h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; }
+/* Buttons, Typography, Forms from DESIGN.md */
+h1, h2, h3, h4 { text-transform: uppercase; margin-bottom: 1rem; font-weight: 500; } /* Display weight stays at 500 — editorial confidence */
+h1 { font-size: clamp(3rem, 8vw, 5rem); font-weight: 500; line-height: 1.05; letter-spacing: -1.6px; }
+h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.36px; }
+h3 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 500; line-height: 1.3; }
 .accent { color: var(--accent); }
 .text-center { text-align: center; }
 .mb-3 { margin-bottom: 1rem; } .mb-4 { margin-bottom: 2rem; } .mt-3 { margin-top: 1rem; } .mt-4 { margin-top: 2rem; }
 .w-100 { width: 100%; }
 
 .btn {
-    padding: 1rem 2rem; font-family: var(--font-primary); font-weight: 600; text-transform: uppercase;
-    border: none; cursor: pointer; border-radius: 4px; transition: all 0.3s; position: relative; overflow: hidden;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 14px 32px; height: 48px;
+    font-family: var(--font-primary); font-size: 14px; font-weight: 700;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    border: none; cursor: pointer; border-radius: 0px; /* Sharp 0px corners — luxury automotive precision */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden;
 }
-.btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
-.btn-outline { background: transparent; border: 1px solid var(--text-primary); color: var(--text-primary); }
-.btn-outline:hover { background: var(--text-primary); color: #000; }
+.btn-primary { background: var(--accent); color: #ffffff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-primary:active { background: var(--accent-active); }
+.btn-outline { background: transparent; border: 1px solid #ffffff; color: #ffffff; padding: 13px 31px; }
+.btn-outline:hover { background: #ffffff; color: #181818; }
 
-input, textarea {
-    width: 100%; padding: 1rem; background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border);
-    color: #fff; border-radius: 4px; font-family: var(--font-primary);
+input, textarea, select {
+    width: 100%; padding: 14px 16px; height: 48px;
+    background: #181818; border: 1px solid var(--hairline);
+    color: #ffffff; border-radius: 4px; font-family: var(--font-primary); font-size: 14px;
+    transition: border-color 0.3s ease;
 }
-label { display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.9rem; }
+textarea { height: auto; }
+input:focus, textarea:focus, select:focus { border-color: var(--accent); outline: none; }
+label { display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
 
 /* Timeline Horizontal */
 .timeline-horizontal { display: flex; justify-content: space-between; position: relative; margin-top: 3rem; }
@@ -139,11 +152,11 @@ label { display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.9r
 .dot { width: 32px; height: 32px; background: var(--accent); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-weight: bold; }
 
 /* Header */
-.header { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 1.5rem 0; background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent); pointer-events: auto; }
-.header-inner { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; padding: 0 5%; }
-.logo { font-size: 1.5rem; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: 2px; cursor: pointer; }
-.nav { display: flex; gap: 2rem; }
-.nav-link { color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 500; text-transform: uppercase; cursor: pointer; }
+.header { position: fixed; top: 0; width: 100%; height: 64px; z-index: 1000; padding: 0; background: rgba(24, 24, 24, 0.85); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-bottom: 1px solid rgba(48, 48, 48, 0.6); pointer-events: auto; }
+.header-inner { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; height: 100%; margin: 0 auto; padding: 0 5%; }
+.logo { font-size: 1.3rem; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: 2.5px; cursor: pointer; text-transform: uppercase; }
+.nav { display: flex; gap: 2rem; align-items: center; }
+.nav-link { color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 0.65px; text-transform: uppercase; cursor: pointer; transition: color 0.3s ease; }
 .nav-link:hover { color: var(--accent); }
 
 .trust-list { list-style: none; } .trust-list li { margin-bottom: 1rem; font-size: 1.1rem; } .trust-list i { color: var(--accent); margin-right: 10px; }
@@ -447,9 +460,9 @@ body:hover .custom-cursor, body:hover .cursor-follower { opacity: 1; }
 
 /* === Inventory Card Component === */
 .inventory-card {
-    border-radius: 12px;
+    border-radius: 0px; /* Sharp 0px corners per DESIGN.md feature-card-photo */
     overflow: hidden;
-    background: transparent;
+    background: var(--canvas-elevated);
     display: flex;
     flex-direction: column;
 }
