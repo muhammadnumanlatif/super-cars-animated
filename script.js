@@ -865,9 +865,48 @@ const orderModal = document.getElementById('order-modal');
 const orderForm = document.getElementById('order-form');
 const modalCarTitle = document.getElementById('modal-car-title');
 
+function setModalStep(stepNum) {
+    const b1 = document.getElementById('modal-badge-1');
+    const b2 = document.getElementById('modal-badge-2');
+    const b3 = document.getElementById('modal-badge-3');
+    const l1 = document.getElementById('modal-line-1');
+    const l2 = document.getElementById('modal-line-2');
+
+    if (!b1 || !b2 || !b3) return;
+
+    [b1, b2, b3].forEach(b => b.className = 'step-badge');
+    if (l1) l1.className = 'step-line';
+    if (l2) l2.className = 'step-line';
+
+    if (stepNum === 1) {
+        b1.className = 'step-badge active';
+    } else if (stepNum === 2) {
+        b1.className = 'step-badge completed';
+        if (l1) l1.className = 'step-line active';
+        b2.className = 'step-badge active';
+    } else if (stepNum === 3) {
+        b1.className = 'step-badge completed';
+        if (l1) l1.className = 'step-line active';
+        b2.className = 'step-badge completed';
+        if (l2) l2.className = 'step-line active';
+        b3.className = 'step-badge completed';
+    }
+}
+
 function openOrderModal(carName) {
     if (!orderModal) return;
     
+    // Reset steps
+    const s1 = document.getElementById('modal-step-1');
+    const s2 = document.getElementById('modal-step-2');
+    const s3 = document.getElementById('modal-step-3');
+    if (s1) s1.classList.add('active');
+    if (s2) s2.classList.remove('active');
+    if (s3) s3.classList.remove('active');
+    setModalStep(1);
+
+    if (orderForm) orderForm.reset();
+
     // Update title
     if (modalCarTitle && carName) {
         modalCarTitle.textContent = `Inquire About: ${carName}`;
@@ -895,13 +934,11 @@ function closeOrderModal() {
 if (orderForm) {
     orderForm.addEventListener('submit', (e) => {
         e.preventDefault(); // Prevent page reload
-        
-        // Show success alert
-        alert(`Thank you for your inquiry about the ${modalCarTitle.textContent.replace('Inquire About: ', '')}! A Flash Cars representative will contact you shortly.`);
-        
-        // Reset and close
-        orderForm.reset();
-        closeOrderModal();
+        const s2 = document.getElementById('modal-step-2');
+        const s3 = document.getElementById('modal-step-3');
+        if (s2) s2.classList.remove('active');
+        if (s3) s3.classList.add('active');
+        setModalStep(3);
     });
 }
 
@@ -1043,6 +1080,38 @@ document.addEventListener('click', (e) => {
             document.getElementById('sell-step-2').classList.add('active');
             setSellStep(2);
         }
+    }
+
+    // === MODAL MULTI-STEP LOGIC ===
+    const btnNextModal = e.target.closest('#modal-btn-next-1');
+    if (btnNextModal) {
+        const form = document.getElementById('order-form');
+        const inputs = form.querySelectorAll('#modal-step-1 input[required]');
+        let valid = true;
+        inputs.forEach(input => {
+            if (!input.checkValidity()) {
+                input.reportValidity();
+                valid = false;
+            }
+        });
+        
+        if (valid) {
+            document.getElementById('modal-step-1').classList.remove('active');
+            document.getElementById('modal-step-2').classList.add('active');
+            setModalStep(2);
+        }
+    }
+
+    const btnPrevModal = e.target.closest('#modal-btn-prev-2');
+    if (btnPrevModal) {
+        document.getElementById('modal-step-2').classList.remove('active');
+        document.getElementById('modal-step-1').classList.add('active');
+        setModalStep(1);
+    }
+
+    const btnCloseModalSuccess = e.target.closest('#modal-btn-close-success');
+    if (btnCloseModalSuccess) {
+        closeOrderModal();
     }
 
     // Sell Prev 2 -> 1
